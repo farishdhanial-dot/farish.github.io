@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KPDOCU - Document Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a3a4a;
+            --secondary: #c97d4a;
+            --accent: #f5a962;
+            --success: #6ba876;
+            --danger: #c75d5d;
+            --warning: #f5a962;
+            --bg-light: #f9f7f4;
+            --bg-dark: #2a2a2a;
+            --border: #e0d5c7;
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, var(--bg-light) 0%, #f0e8e0 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        /* Login Screen */
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        .login-box {
+            background: white;
+            border-radius: 8px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .login-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .login-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(201, 125, 74, 0.1);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background: white;
+            cursor: pointer;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0f2835;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(26, 58, 74, 0.2);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #b86b3a;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .btn-text {
+            background: transparent;
+            color: var(--secondary);
+            padding: 0.5rem 1rem;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: var(--primary);
+            color: white;
+            padding: 2rem 1.5rem;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 260px;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-header {
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 1rem;
+        }
+
+        .sidebar-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .sidebar-subtitle {
+            font-size: 0.75rem;
+            color: var(--accent);
+            margin-top: 0.25rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .user-role-badge {
+            display: inline-block;
+            margin-top: 0.75rem;
+            padding: 0.35rem 0.75rem;
+            background: var(--accent);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .nav-section {
+            margin-bottom: 2rem;
+        }
+
+        .nav-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--accent);
+            letter-spacing: 1.5px;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.8);
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-left-color: var(--accent);
+            color: white;
+        }
+
+        .nav-item.active {
+            background: var(--accent);
+            border-left-color: white;
+            color: white;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .main {
+            grid-column: 2;
+            padding: 2rem;
+            margin-left: 0;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .header-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .header-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        .user-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Cards */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 6px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .card:hover {
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 0.5rem 0;
+        }
+
+        .card-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Tables */
+        .table-section {
+            background: white;
+            border-radius: 6px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .table-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: var(--bg-light);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--primary);
+            border-bottom: 2px solid var(--border);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+
+        tr:hover {
+            background: var(--bg-light);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .badge-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+
+        .status-dot.pending {
+            background: #ffc107;
+        }
+
+        .status-dot.approved {
+            background: var(--success);
+        }
+
+        .status-dot.rejected {
+            background: var(--danger);
+        }
+
+        /* Search & Filter */
+        .search-section {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(201, 125, 74, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.8rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+
+        .filter-select {
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background: white;
+            cursor: pointer;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+
+        .form-textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        /* Alert */
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                grid-column: 1;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .search-section {
+                flex-direction: column;
+            }
+
+            .search-box {
+                min-width: 100%;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .permission-denied {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 2rem;
+            border-radius: 6px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-buttons .btn {
+            width: auto;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="login-container">
+    <div class="login-box">
+        <div class="login-header">
+            <div class="login-title">KPDOCU</div>
+            <div class="login-subtitle">Document Management System</div>
+        </div>
+        <form onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label class="form-label">Role</label>
+                <select class="form-select" id="roleSelect" required>
+                    <option value="">Select your role</option>
+                    <option value="admin">Administrator</option>
+                    <option value="employee">Employee</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Username</label>
+                <input type="text" class="form-input" id="usernameInput" placeholder="Enter username" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-input" id="passwordInput" placeholder="Enter password" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+        <div style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-light);">
+            <strong>Demo Credentials:</strong><br>
+            Admin: admin / admin123<br>
+            Employee: employee1 / emp123
+        </div>
+    </div>
+</div>
+
+<!-- DASHBOARD SCREEN -->
+<div id="dashboardScreen" class="dashboard-container" style="display: none;">
+    
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">KPDOCU</div>
+            <div class="sidebar-subtitle">Documentation Services</div>
+            <div class="user-role-badge" id="roleBadge">Admin</div>
+        </div>
+
+        <!-- Admin Navigation -->
+        <div id="adminNav" class="nav-section">
+            <div class="nav-label">Admin</div>
+            <div class="nav-item active" onclick="switchTab('admin-dashboard')">📊 Dashboard</div>
+            <div class="nav-item" onclick="switchTab('manage-users')">👥 Manage Users</div>
+            <div class="nav-item" onclick="switchTab('manage-clients')">🤝 Manage Clients</div>
+            <div class="nav-item" onclick="switchTab('assignments')">📋 Assignments</div>
+            <div class="nav-item" onclick="switchTab('documents')">📄 Documents</div>
+            <div class="nav-item" onclick="switchTab('reports')">📈 Reports</div>
+        </div>
+
+        <!-- Employee Navigation -->
+        <div id="employeeNav" class="nav-section hidden">
+            <div class="nav-label">Employee</div>
+            <div class="nav-item active" onclick="switchTab('emp-dashboard')">📊 Dashboard</div>
+            <div class="nav-item" onclick="switchTab('my-clients')">🤝 My Clients</div>
+            <div class="nav-item" onclick="switchTab('my-documents')">📄 My Documents</div>
+        </div>
+
+        <div class="logout-btn nav-section">
+            <div class="nav-item" onclick="handleLogout()">🚪 Logout</div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <div class="header">
+            <div>
+                <h1 class="header-title" id="pageTitle">Dashboard</h1>
+                <p class="header-subtitle" id="pageSubtitle">System overview and quick actions</p>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar" id="avatarInitial">AD</div>
+                <div>
+                    <div class="user-name" id="userName">Administrator</div>
+                    <div style="font-size: 0.8rem; color: var(--text-light);" id="userRole">Admin Account</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ADMIN TABS ===== -->
+
+        <!-- ADMIN DASHBOARD -->
+        <div id="admin-dashboard" class="tab-content active">
+            <div class="alert alert-success">✓ System operational and running normally</div>
+
+            <div class="content-grid">
+                <div class="card">
+                    <div class="card-title">Total Users</div>
+                    <div class="card-value">8</div>
+                    <div class="card-label">Active employees</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Total Clients</div>
+                    <div class="card-value">24</div>
+                    <div class="card-label">Registered clients</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Total Documents</div>
+                    <div class="card-value">156</div>
+                    <div class="card-label">All documents stored</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Pending Documents</div>
+                    <div class="card-value">12</div>
+                    <div class="card-label">Awaiting approval</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Approved Documents</div>
+                    <div class="card-value">132</div>
+                    <div class="card-label">Processed documents</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Rejected Documents</div>
+                    <div class="card-value">12</div>
+                    <div class="card-label">Needs revision</div>
+                </div>
+            </div>
+
+            <div class="table-section">
+                <div class="table-title">Recent Activities</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>User</th>
+                            <th>Action</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Today 14:32</td>
+                            <td>Ahmad Hariz</td>
+                            <td>Uploaded Document</td>
+                            <td>Contract_ABC.pdf</td>
+                        </tr>
+                        <tr>
+                            <td>Today 12:15</td>
+                            <td>Siti Maimunah</td>
+                            <td>Approved Document</td>
+                            <td>Invoice_XYZ.xlsx</td>
+                        </tr>
+                        <tr>
+                            <td>Today 10:45</td>
+                            <td>Hassan Rashid</td>
+                            <td>Updated Client</td>
+                            <td>ABC Corporation Info</td>
+                        </tr>
+                        <tr>
+                            <td>Yesterday 15:20</td>
+                            <td>Nurul Azlina</td>
+                            <td>Rejected Document</td>
+                            <td>Report_2024.docx - Missing signature</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- MANAGE USERS -->
+        <div id="manage-users" class="tab-content">
+            <div class="search-section">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Search users...">
+                </div>
+                <button class="btn btn-secondary" onclick="openAddUserModal()">+ Add User</button>
+            </div>
+
+            <div class="table-section">
+                <div class="table-title">User List</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ahmad Zhafir Hariz</td>
+                            <td>ahmad.hariz@kpdocu.my</td>
+                            <td>+60 3 1234 5678</td>
+                            <td>Employee</td>
+                            <td><span class="badge badge-success">Active</span></td>
+                            <td><button class="btn btn-text btn-small" onclick="editUser('1')">Edit</button> <button class="btn btn-text btn-small" onclick="deleteUser('1')">Delete</button></td>
+                        </tr>
+                        <tr>
+                            <td>Siti Maimunah</td>
+                            <td>siti.maimunah@kpdocu.my</td>
+                            <td>+60 3 2345 6789</td>
+                            <td>Employee</td>
+                            <td><span class="badge badge-success">Active</span></td>
+                            <td><button class="btn btn-text btn-small" onclick="editUser('2')">Edit</button> <button class="btn btn-text btn-small" onclick="deleteUser('2')">Delete</button></td>
+                        </tr>
+                        <tr>
+                            <td>Hassan Bin Rashid</td>
+                            <td>hassan.rashid@kpdocu.my</td>
+                            <td>+60 3 3456 7890</td>
+                            <td>Employee</td>
+                            <td><span class="badge badge-success">Active</span></td>
+                            <td><button class="btn btn-text btn-small" onclick="editUser('3')">Edit</button> <button class="btn btn-text btn-small" onclick="deleteUser('3')">Delete</button></td>
+                        </tr>
+                        <tr>
+                            <td>Nurul Azlina</td>
+                            <td>nurul.azlina@kpdocu.my</td>
+                            <td>+60 3 4567 8901</td>
+                            <td>Employee</td>
+                            <td><span class="badge badge-warning">On Leave</span></td>
+                            <td><button class="btn btn-text btn-small" onclick="editUser('4')">Edit</button> <button class="btn btn-text btn-small" onclick="deleteUser('4')">Delete</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- MANAGE CLIENTS -->
+        <div id="manage-clients" class="tab-content">
+            <div class="search-section">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Search clients...">
+                </div>
+                <button class="btn btn-secondary" onclick="openAddClientModal()">+ Add Client</button>
+            </div>
+
+            <div class="table-section">
+                <div class="table-title">Client Management</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Client Name</th>
+                            <th>IC/Passport</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Company</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Amir Hassan</td>
+                            <td>123456-01-1234</td>
+                            <td>amir@abc.com</td>
+                            <td>+60 12 345 6789</td>
+                            <td>ABC Corporation</td>
+                            <td><button class="btn btn-text btn-small" onclick="viewClient('1')">View</button> <button class="btn btn-text btn-small" onclick="editClient('1')">Edit</button></td>
+                        </tr>
+                        <tr>
+                            <td>Fatimah Ismail</td>
+                            <td>234567-02-2345</td>
+                            <td>fatimah@xyz.com</td>
+                            <td>+60 12 456 7890</td>
+                            <td>XYZ Industries</td>
+                            <td><button class="btn btn-text btn-small" onclick="viewClient('2')">View</button> <button class="btn btn-text btn-small" onclick="editClient('2')">Edit</button></td>
+                        </tr>
+                        <tr>
+                            <td>Ramesh Kumar</td>
+                            <td>345678-03-3456</td>
+                            <td>ramesh@global.com</td>
+                            <td>+60 12 567 8901</td>
+                            <td>Global Finance Ltd</td>
+                            <td><button class="btn btn-text btn-small" onclick="viewClient('3')">View</button> <button class="btn btn-text btn-small" onclick="editClient('3')">Edit</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ASSIGNMENTS -->
+        <div id="assignments" class="tab-content">
+            <div class="search-section">
+                <button class="btn btn-secondary" onclick="openAssignmentModal()">+ Assign Employee to Client</button>
+            </div>
+
+            <div class="table-section">
+                <div class="table-title">Employee-Client Assignments</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Client</th>
+                            <th>Documents</th>
+                            <th>Assigned Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ahmad Hariz</td>
+                            <td>ABC Corporation</td>
+                            <td>5</td>
+                            <td>Jun 01, 2024</td>
+                            <td><span class="badge badge-success">Active</span></td>
+                            <td><button class="btn btn-text btn-small" onclick="reassign('1')">Reassign</button></td>
+                        </tr>
+                        <tr>
+                            <td>Siti Maimunah</td>
+                            <td>XYZ Industries</td>
+                            <td>3</td>
+                            <td>Jun 15, 2024</td>
+                            <td><span class="badge badge-success">Active</span></td>
+                            <td><button class="btn btn-text btn-small" onclick="reassign('2')">Reassign</button></td>
+                        </tr>
+                        <tr>
+                            <td>Hassan Rashid</td>
+                            <td>Global Finance Ltd</td>
+                            <td>8</td>
+                            <td>May 20, 2024</td>
+                            <td><span class="badge badge-success">Active</span></td>
+                            <td><button class="btn btn-text btn-small" onclick="reassign('3')">Reassign</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- DOCUMENTS (ADMIN) -->
+        <div id="documents" class="tab-content">
+            <div class="search-section">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Search documents...">
+                </div>
+                <select class="filter-select">
+                    <option>All Status</option>
+                    <option>Pending</option>
+                    <option>Approved</option>
+                    <option>Rejected</option>
+                    <option>Completed</option>
+                </select>
+                <button class="btn btn-secondary" onclick="openUploadDocModal()">+ Upload Document</button>
+            </div>
+
+            <div class="table-section">
+                <div class="table-title">Document Management</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Document Name</th>
+                            <th>Client</th>
+                            <th>Category</th>
+                            <th>Employee Assigned</th>
+                            <th>Status</th>
+                            <th>Upload Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Contract_ABC.pdf</td>
+                            <td>ABC Corporation</td>
+                            <td>Contract</td>
+                            <td>Ahmad Hariz</td>
+                            <td><span class="badge badge-success">Approved</span></td>
+                            <td>Jun 28, 2024</td>
+                            <td><button class="btn btn-text btn-small" onclick="viewDoc('1')">View</button></td>
+                        </tr>
+                        <tr>
+                            <td>Invoice_XYZ.xlsx</td>
+                            <td>XYZ Industries</td>
+                            <td>Invoice</td>
+                            <td>Siti Maimunah</td>
+                            <td><span class="badge badge-info">Pending</span></td>
+                            <td>Jun 27, 2024</td>
+                            <td><button class="btn btn-text btn-small" onclick="viewDoc('2')">View</button></td>
+                        </tr>
+                        <tr>
+                            <td>Report_2024.docx</td>
+                            <td>Global Finance Ltd</td>
+                            <td>Report</td>
+                            <td>Hassan Rashid</td>
+                            <td><span class="badge badge-danger">Rejected</span></td>
+                            <td>Jun 26, 2024</td>
+                            <td><button class="btn btn-text btn-small" onclick="viewDoc('3')">View</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- REPORTS -->
+        <div id="reports" class="tab-content">
+            <div class="alert alert-info">ℹ️ Generate system reports for analysis and monitoring</div>
+            <div class="content-grid">
+                <div class="card">
+                    <div class="card-title">Generate Report</div>
+                    <div style="margin-top: 1rem;">
+                        <button class="btn btn-secondary" style="width: 100%; margin-bottom: 0.5rem;">📋 User Report</button>
+                        <button class="btn btn-secondary" style="width: 100%; margin-bottom: 0.5rem;">🤝 Client Report</button>
+                        <button class="btn btn-secondary" style="width: 100%;">📄 Document Report</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== EMPLOYEE TABS ===== -->
+
+        <!-- EMPLOYEE DASHBOARD -->
+        <div id="emp-dashboard" class="tab-content">
+            <div class="alert alert-success">✓ Welcome back! You have 3 documents to review today</div>
+
+            <div class="content-grid">
+                <div class="card">
+                    <div class="card-title">My Assigned Clients</div>
+                    <div class="card-value">2</div>
+                    <div class="card-label">Active assignments</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">My Documents</div>
+                    <div class="card-value">8</div>
+                    <div class="card-label">Documents I manage</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Pending Review</div>
+                    <div class="card-value">3</div>
+                    <div class="card-label">Awaiting my action</div>
+                </div>
+            </div>
+
+            <div class="table-section">
+                <div class="table-title">My Recent Documents</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Document</th>
+                            <th>Client</th>
+                            <th>Status</th>
+                            <th>Last Updated</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Contract_ABC.pdf</td>
+                            <td>ABC Corporation</td>
+                            <td><span class="status-dot approved"></span><span class="badge badge-success">Approved</span></td>
+                            <td>Jun 28, 2024</td>
+                            <td><button class="btn btn-text btn-small" onclick="viewDoc('1')">View</button></td>
+                        </tr>
+                        <tr>
+                            <td>Invoice_XYZ.xlsx</td>
+                            <td>XYZ Industries</td>
+                            <td><span class="status-dot pending"></span><span class="badge badge-info">Pending</span></td>
+                            <td>Jun 27, 2024</td>
+                            <td><button class="btn btn-text btn-small" onclick="updateDoc('2')">Update</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- MY CLIENTS -->
+        <div id="my-clients" class="tab-content">
+            <div class="search-section">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Search your assigned clients...">
+                </div>
+            </div>
+
+            <div class="table-section">
+                <div class="table-title">My Assigned Clients</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Client Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Company</th>
+                            <th>Documents</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Amir Hassan</td>
+                            <td>amir@abc.com</td>
+                            <td>+60 12 345 6789</td>
+                            <td>ABC Corporation</td>
+                            <td>5</td>
+                            <td><button class="btn btn-text btn-small" onclick="viewClientEmp('1')">View</button> <button class="btn btn-text btn-small" onclick="uploadForClient('1')">Upload Doc</button></td>
+                        </tr>
+                        <tr>
+                            <td>Fatimah Ismail</td>
+                            <td>fatimah@xyz.com</td>
+                            <td>+60 12 456 7890</td>
+                            <td>XYZ Industries</td>
+                            <td>3</td>
+                            <td><button class="btn btn-text btn-small" onclick="viewClientEmp('2')">View</button> <button class="btn btn-text btn-small" onclick="uploadForClient('2')">Upload Doc</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- MY DOCUMENTS -->
+        <div id="my-documents" class="tab-content">
+            <div class="search-section">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Search your documents...">
+                </div>
+                <select class="filter-select">
+                    <option>All Status</option>
+                    <option>Pending</option>
+                    <option>Approved</option>
+                    <option>Rejected</option>
+                </select>
+                <button class="btn btn-secondary" onclick="openEmpUploadModal()">+ Upload New Document</button>
+            </div>
+
+            <div class="table-section">
+                <div class="table-title">My Documents</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Document Name</th>
+                            <th>Client</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Upload Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Contract_ABC.pdf</td>
+                            <td>ABC Corporation</td>
+                            <td>Contract</td>
+                            <td><span class="badge badge-success">Approved</span></td>
+                            <td>Jun 28, 2024</td>
+                            <td><button class="btn btn-text btn-small" onclick="viewDoc('1')">View</button> <button class="btn btn-text btn-small" onclick="updateDoc('1')">Update</button></td>
+                        </tr>
+                        <tr>
+                            <td>Invoice_XYZ.xlsx</td>
+                            <td>XYZ Industries</td>
+                            <td>Invoice</td>
+                            <td><span class="badge badge-info">Pending</span></td>
+                            <td>Jun 27, 2024</td>
+                            <td><button class="btn btn-text btn-small" onclick="viewDoc('2')">View</button> <button class="btn btn-text btn-small" onclick="updateDoc('2')">Update</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODALS -->
+
+<!-- Add User Modal -->
+<div class="modal" id="addUserModal">
+    <div class="modal-content">
+        <div class="modal-title">Add New Employee</div>
+        <form onsubmit="handleAddUser(event)">
+            <div class="form-group">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Username</label>
+                <input type="text" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-input" required>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" onclick="closeModal('addUserModal')">Cancel</button>
+                <button type="submit" class="btn btn-primary">Add Employee</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Add Client Modal -->
+<div class="modal" id="addClientModal">
+    <div class="modal-content">
+        <div class="modal-title">Add New Client</div>
+        <form onsubmit="handleAddClient(event)">
+            <div class="form-group">
+                <label class="form-label">Client Name</label>
+                <input type="text" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">IC/Passport Number</label>
+                <input type="text" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Address</label>
+                <input type="text" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Company (Optional)</label>
+                <input type="text" class="form-input">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" onclick="closeModal('addClientModal')">Cancel</button>
+                <button type="submit" class="btn btn-primary">Add Client</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Assignment Modal -->
+<div class="modal" id="assignmentModal">
+    <div class="modal-content">
+        <div class="modal-title">Assign Employee to Client</div>
+        <form onsubmit="handleAssignment(event)">
+            <div class="form-group">
+                <label class="form-label">Select Employee</label>
+                <select class="form-select" required>
+                    <option>Ahmad Hariz</option>
+                    <option>Siti Maimunah</option>
+                    <option>Hassan Rashid</option>
+                    <option>Nurul Azlina</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Select Client</label>
+                <select class="form-select" required>
+                    <option>ABC Corporation</option>
+                    <option>XYZ Industries</option>
+                    <option>Global Finance Ltd</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" onclick="closeModal('assignmentModal')">Cancel</button>
+                <button type="submit" class="btn btn-primary">Assign</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Upload Document Modal -->
+<div class="modal" id="uploadDocModal">
+    <div class="modal-content">
+        <div class="modal-title">Upload Document</div>
+        <form onsubmit="handleDocumentUpload(event)">
+            <div class="form-group">
+                <label class="form-label">Document Name</label>
+                <input type="text" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Select Client</label>
+                <select class="form-select" required>
+                    <option>ABC Corporation</option>
+                    <option>XYZ Industries</option>
+                    <option>Global Finance Ltd</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Document Category</label>
+                <select class="form-select" required>
+                    <option>Contract</option>
+                    <option>Invoice</option>
+                    <option>Report</option>
+                    <option>Form</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Assign to Employee</label>
+                <select class="form-select" required>
+                    <option>Ahmad Hariz</option>
+                    <option>Siti Maimunah</option>
+                    <option>Hassan Rashid</option>
+                    <option>Nurul Azlina</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Select File</label>
+                <input type="file" class="form-input" required>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" onclick="closeModal('uploadDocModal')">Cancel</button>
+                <button type="submit" class="btn btn-primary">Upload</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Employee Upload Document Modal -->
+<div class="modal" id="empUploadDocModal">
+    <div class="modal-content">
+        <div class="modal-title">Upload New Document</div>
+        <form onsubmit="handleEmployeeDocUpload(event)">
+            <div class="form-group">
+                <label class="form-label">Document Name</label>
+                <input type="text" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Select Client</label>
+                <select class="form-select" required>
+                    <option>Amir Hassan (ABC Corporation)</option>
+                    <option>Fatimah Ismail (XYZ Industries)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Document Category</label>
+                <select class="form-select" required>
+                    <option>Contract</option>
+                    <option>Invoice</option>
+                    <option>Report</option>
+                    <option>Form</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Select File</label>
+                <input type="file" class="form-input" required>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" onclick="closeModal('empUploadDocModal')">Cancel</button>
+                <button type="submit" class="btn btn-primary">Upload</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    let currentUser = null;
+    let currentRole = null;
+
+    // LOGIN HANDLER
+    function handleLogin(e) {
+        e.preventDefault();
+        const role = document.getElementById('roleSelect').value;
+        const username = document.getElementById('usernameInput').value;
+        const password = document.getElementById('passwordInput').value;
+
+        // Demo credentials
+        if ((role === 'admin' && username === 'admin' && password === 'admin123') ||
+            (role === 'employee' && username === 'employee1' && password === 'emp123')) {
+            
+            currentUser = username;
+            currentRole = role;
+            showDashboard();
+        } else {
+            alert('Invalid credentials. Use demo credentials shown.');
+        }
+    }
+
+    // SHOW DASHBOARD
+    function showDashboard() {
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('dashboardScreen').style.display = 'grid';
+
+        // Set user info
+        const names = { admin: 'Administrator', employee1: 'Ahmad Hariz' };
+        const roles = { admin: 'Admin Account', employee1: 'Employee Account' };
+        const initials = { admin: 'AD', employee1: 'AH' };
+
+        document.getElementById('userName').textContent = names[currentUser];
+        document.getElementById('userRole').textContent = roles[currentUser];
+        document.getElementById('avatarInitial').textContent = initials[currentUser];
+
+        // Show/hide navigation
+        if (currentRole === 'admin') {
+            document.getElementById('adminNav').classList.remove('hidden');
+            document.getElementById('employeeNav').classList.add('hidden');
+            document.getElementById('roleBadge').textContent = 'Administrator';
+        } else {
+            document.getElementById('adminNav').classList.add('hidden');
+            document.getElementById('employeeNav').classList.remove('hidden');
+            document.getElementById('roleBadge').textContent = 'Employee';
+        }
+    }
+
+    // TAB SWITCHING
+    function switchTab(tabName) {
+        // Hide all tabs
+        const tabs = document.querySelectorAll('.tab-content');
+        tabs.forEach(tab => tab.classList.remove('active'));
+
+        // Show selected tab
+        const targetTab = document.getElementById(tabName);
+        if (targetTab) {
+            targetTab.classList.add('active');
+        }
+
+        // Update nav active state
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(item => item.classList.remove('active'));
+        event.target.classList.add('active');
+
+        // Update header
+        const titles = {
+            'admin-dashboard': { title: 'Dashboard', subtitle: 'System overview and quick actions' },
+            'manage-users': { title: 'Manage Users', subtitle: 'Add, edit, and manage employee accounts' },
+            'manage-clients': { title: 'Manage Clients', subtitle: 'Manage client information and details' },
+            'assignments': { title: 'Employee Assignments', subtitle: 'Assign employees to clients' },
+            'documents': { title: 'Document Management', subtitle: 'Upload, track, and manage documents' },
+            'reports': { title: 'Reports', subtitle: 'Generate system reports' },
+            'emp-dashboard': { title: 'Dashboard', subtitle: 'Your documents and assignments' },
+            'my-clients': { title: 'My Assigned Clients', subtitle: 'Clients you are assigned to' },
+            'my-documents': { title: 'My Documents', subtitle: 'Documents you manage' }
+        };
+
+        if (titles[tabName]) {
+            document.getElementById('pageTitle').textContent = titles[tabName].title;
+            document.getElementById('pageSubtitle').textContent = titles[tabName].subtitle;
+        }
+    }
+
+    // MODAL FUNCTIONS
+    function openAddUserModal() { document.getElementById('addUserModal').classList.add('active'); }
+    function openAddClientModal() { document.getElementById('addClientModal').classList.add('active'); }
+    function openAssignmentModal() { document.getElementById('assignmentModal').classList.add('active'); }
+    function openUploadDocModal() { document.getElementById('uploadDocModal').classList.add('active'); }
+    function openEmpUploadModal() { document.getElementById('empUploadDocModal').classList.add('active'); }
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove('active');
+    }
+
+    // FORM HANDLERS
+    function handleAddUser(e) {
+        e.preventDefault();
+        alert('Employee added successfully!');
+        closeModal('addUserModal');
+    }
+
+    function handleAddClient(e) {
+        e.preventDefault();
+        alert('Client added successfully!');
+        closeModal('addClientModal');
+    }
+
+    function handleAssignment(e) {
+        e.preventDefault();
+        alert('Assignment created successfully!');
+        closeModal('assignmentModal');
+    }
+
+    function handleDocumentUpload(e) {
+        e.preventDefault();
+        alert('Document uploaded successfully!');
+        closeModal('uploadDocModal');
+    }
+
+    function handleEmployeeDocUpload(e) {
+        e.preventDefault();
+        alert('Document uploaded successfully!');
+        closeModal('empUploadDocModal');
+    }
+
+    // ACTION FUNCTIONS
+    function editUser(id) { alert('Edit user ' + id); }
+    function deleteUser(id) { alert('Delete user ' + id); }
+    function viewClient(id) { alert('View client ' + id); }
+    function editClient(id) { alert('Edit client ' + id); }
+    function reassign(id) { alert('Reassign ' + id); }
+    function viewDoc(id) { alert('View document ' + id); }
+    function updateDoc(id) { alert('Update document ' + id); }
+    function viewClientEmp(id) { alert('View client ' + id); }
+    function uploadForClient(id) { alert('Upload for client ' + id); }
+
+    // LOGOUT
+    function handleLogout() {
+        if (confirm('Are you sure you want to logout?')) {
+            currentUser = null;
+            currentRole = null;
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('dashboardScreen').style.display = 'none';
+            document.getElementById('usernameInput').value = '';
+            document.getElementById('passwordInput').value = '';
+        }
+    }
+
+    // Close modal on outside click
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal')) {
+            event.target.classList.remove('active');
+        }
+    }
+</script>
+
+</body>
+</html>
